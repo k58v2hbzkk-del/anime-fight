@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anime Fight Kit by Tajudeen</title>
+<meta name="description" content="Pick two fighters and get every prompt for an AI anime fight: character sheets, timed shots, fixes and steps.">
+<meta name="theme-color" content="#0d0907">
+<meta property="og:title" content="Make your own AI anime fight">
+<meta property="og:description" content="Pick two fighters. Get the character sheets, the timed shots and every prompt, ready to paste.">
+<meta property="og:image" content="https://taj-anime-fight.pages.dev/assets/og.png">
+<meta property="og:url" content="https://taj-anime-fight.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/pfp.jpg">
+<link rel="preload" href="assets/dela.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Dela;src:url(assets/dela.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;src:url(assets/zen500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Zen;src:url(assets/zen700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#0d0a08;--ink:#fbf2e1;--mute:#c3b59b;--box:#1b1510;--line:#43351f;--gold:#f2b63f;--dk:#1a1005;--bad:#ff9c84;--pa:#ffc545;--pb:#ff5a2c}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.48 Zen,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid #ffe2a0;outline-offset:2px}b,h3,summary,dt{font-weight:700}
+.w{width:min(860px,100% - 32px);margin:0 auto}
+.hero{position:relative;height:min(640px,86svh);min-height:500px;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:19%;background:linear-gradient(transparent,var(--bg) 82%)}
+.me{position:absolute;z-index:2;top:14px;left:16px;display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700}.me img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+h1{font:400 clamp(47px,14.6vw,118px)/.94 Dela,Impact,sans-serif;letter-spacing:-.035em;margin-top:-34px;position:relative;z-index:2}
+h2{font:400 clamp(29px,8.2vw,46px)/1.04 Dela,Impact,sans-serif;letter-spacing:-.03em}
+.sub{font-size:19px;margin-top:16px;max-width:34ch}
+.sec{margin-top:52px}.sec>p{margin-top:9px;color:#e3d7bf;max-width:52ch}
+/* ready fights */
+#fg{display:flex;gap:10px;overflow-x:auto;margin:18px -16px 0;padding:0 16px 4px;scrollbar-width:none}#fg::-webkit-scrollbar{display:none}
+#fg button{flex:0 0 186px;text-align:left;cursor:pointer;border:0;padding:52px 14px 13px;background:linear-gradient(112deg,var(--x) 0 47.5%,#0d0a08 47.5% 52.5%,var(--y) 52.5%) top/100% 40px no-repeat,var(--box)}
+#fg b{display:block;font-size:18px;line-height:1.2}#fg span{font-size:15px;color:var(--mute)}
+/* two fighters */
+.duo{display:grid;gap:14px;margin-top:20px}
+.fi{background:var(--box);padding:18px 16px;border-top:7px solid var(--c)}
+.fi label,.lb{display:block;font-weight:700;margin:17px 0 8px}.fi label:first-child{margin-top:0}
+.fi input,.gate input{width:100%;background:#0d0a08;border:1.5px solid #8a6b35;padding:12px 14px;font-size:17px;border-radius:0}
+.cs{display:flex;flex-wrap:wrap;gap:7px}
+.cs button{background:none;border:1.5px solid #6d5630;padding:8px 11px;cursor:pointer;font-size:16px;line-height:1.2;display:flex;align-items:center;gap:7px}
+.cs button i{width:14px;height:14px;transform:rotate(45deg) scale(.8)}
+.cs button[aria-pressed=true]{background:var(--c,var(--gold));border-color:var(--c,var(--gold));color:var(--dk);font-weight:700}.cs button[aria-pressed=true] i{background:var(--dk)!important}
+.res{margin-top:34px;padding:22px 0 0;border-top:1px solid var(--line)}
+#vs{font:400 clamp(30px,9.4vw,58px)/1 Dela,Impact,sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}#vs small{font-size:.5em;color:var(--gold)}
+#sum{margin-top:9px;color:#e3d7bf}
+/* gate */
+.gate{background:var(--box);padding:24px 16px 20px;margin-top:24px;max-width:580px;border-top:7px solid var(--gold)}
+.gate ul{list-style:none;margin:14px 0 4px}.gate li{padding-left:24px;position:relative;margin-top:7px}.gate li:before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+.st{margin-top:20px}.st>b{display:block;font-size:18px;margin-bottom:9px}.off{opacity:.42}.off a{pointer-events:none}
+.b{display:block;width:100%;text-align:center;text-decoration:none;border:1.5px solid var(--gold);padding:14px 12px;font-weight:700;font-size:18px;cursor:pointer;background:none;border-radius:0}.b.hot{background:var(--gold);color:var(--dk)}.b:disabled{cursor:not-allowed}
+.gate input{margin:9px 0;font-size:16px}input::placeholder{color:#a8997c}.msg{min-height:24px;margin-top:10px;font-weight:700;color:var(--bad)}
+/* kit */
+#steps{list-style:none;counter-reset:n;margin-top:18px}#steps li{counter-increment:n;padding:13px 0 13px 50px;position:relative;border-bottom:1px solid var(--line)}#steps li:before{content:counter(n);position:absolute;left:0;top:9px;font:400 31px/1.1 Dela,sans-serif;color:var(--gold)}
+.pr{background:var(--box);margin-top:14px}.h{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 14px}.h>div{min-width:0}.h h3{font-size:19px;line-height:1.2;overflow-wrap:anywhere}.h p{font-size:15px;color:var(--mute);margin-top:3px}
+.cp{flex:none;background:var(--gold);color:var(--dk);border:0;font-weight:700;padding:10px 15px;cursor:pointer;min-width:82px}
+pre{font:500 15.5px/1.5 Zen,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:270px;overflow:auto;padding:12px 14px 14px;border-top:1px solid var(--line);color:#eadfc9;-webkit-overflow-scrolling:touch}
+details{border-bottom:1px solid var(--line);padding:13px 0}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;font-size:18px;color:#ffdf9d}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:24px;line-height:1}details[open] summary:after{content:"\2212"}details p{margin:7px 0 10px}
+.ln{background:var(--box);display:flex;align-items:stretch}.ln span{padding:12px;flex:1;min-width:0}
+.k{margin:24px 0 4px;font-size:20px;color:var(--gold)}dl div{padding:9px 0;border-bottom:1px solid var(--line)}dd{color:#e3d7bf}
+.pl{margin:12px 0 0 20px}.pl li{margin-top:9px;padding-left:3px}.pl li::marker{color:var(--gold)}
+.sec .b{margin-top:18px;max-width:440px}
+footer{padding:56px 0 60px;color:var(--mute);font-size:16px}footer p{margin-top:9px;max-width:60ch}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}h1{margin-top:-60px}.sub{font-size:22px}#fg{flex-wrap:wrap;margin-inline:0;padding-inline:0}#fg button{flex:1 0 190px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas><a class="me" href="https://x.com/Tajudeen" target="_blank" rel="noopener"><img src="assets/pfp.jpg" alt="">@Tajudeen</a></div>
+  <div class="w"><h1>Anime Fight Kit</h1><p class="sub">Pick two fighters. Get every prompt to make your own AI anime fight, from the first drawing to the last hit.</p></div>
+</header>
+<main class="w">
+  <section class="sec"><h2>Start from a ready fight</h2><div id="fg"></div></section>
+  <section class="sec"><h2>Or make your own</h2>
+    <div class="duo">
+      <div class="fi" style="--c:var(--pa)"><label for="an">Fighter one</label><input id="an" maxlength="22" autocomplete="off"><div class="lb">Look</div><div class="cs" id="al"></div><div class="lb">Weapon</div><div class="cs" id="aw"></div><div class="lb">Power</div><div class="cs" id="ap"></div></div>
+      <div class="fi" style="--c:var(--pb)"><label for="bn">Fighter two</label><input id="bn" maxlength="22" autocomplete="off"><div class="lb">Look</div><div class="cs" id="bl"></div><div class="lb">Weapon</div><div class="cs" id="bw"></div><div class="lb">Power</div><div class="cs" id="bp"></div></div>
+    </div>
+    <div class="lb">Where they fight</div><div class="cs" id="ar"></div>
+    <div class="lb">Who wins</div><div class="cs" id="win"></div>
+    <div class="lb">How long is each clip?</div><div class="cs" id="len"></div>
+    <div class="lb">How many clips?</div><div class="cs" id="chn"></div>
+  </section>
+  <div class="res"><div id="vs" aria-live="polite"></div><p id="sum"></p></div>
+  <section class="gate" id="gate"><h2>Unlock your fight</h2>
+    <ul><li>Two character sheets and the arena</li><li>Every clip with timed shots</li><li>Anime words the AI understands</li><li>8 fixes for bad results</li><li>The steps, the settings and ways to earn</li></ul>
+    <div class="st"><b>1. Follow @Tajudeen</b><a class="b hot" id="fol" href="https://x.com/intent/follow?screen_name=Tajudeen" target="_blank" rel="noopener">Follow @Tajudeen</a></div>
+    <form class="st off" id="s2" novalidate><b>2. Paste a link to any of my posts</b><a class="b" href="https://x.com/Tajudeen" target="_blank" rel="noopener">Open my profile and copy one</a>
+      <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/Tajudeen/status/..." aria-label="Post link" disabled><button class="b" id="un" type="submit" disabled>Unlock my fight</button><div class="msg" id="msg" role="status"></div></form>
+  </section>
+  <div id="kit" hidden>
+    <section class="sec"><h2>How to do it</h2><ol id="steps">
+      <li>Make the two character sheets and the arena in any image AI that takes pictures as references. Save all three.</li>
+      <li>Check both faces before you move on. If a face looks wrong here, it will look wrong in every clip.</li>
+      <li>Open a video AI that can cut between shots. Kling 4.5 makes 3 to 45 seconds in one go. Start with 15.</li>
+      <li>Attach the pictures, paste the clip prompt and choose 16:9.</li>
+      <li>Make a cheap 480p draft first. Only pay for 1080p when the fight looks right.</li>
+      <li>Save the last picture of clip 1 and use it as the start frame of clip 2. That is how it feels like one long fight.</li>
+      <li>Put the clips in CapCut or DaVinci Resolve. Add music you have the right to use, and make the big hits land on the beat.</li>
+      <li>Upscale the finished video at the end, not each clip. Keep it at 24 or 30 frames a second, because 60 can bend the drawings.</li></ol></section>
+    <section class="sec"><h2>Pictures first</h2><p>These keep both fighters looking the same in every clip.</p><div id="p1"></div></section>
+    <section class="sec"><h2>Your clips</h2><p>Paste one prompt for each clip. Change a fighter above and these change too.</p><div id="p2"></div><button class="b hot" id="dl" type="button">Download the full kit</button></section>
+    <section class="sec"><h2>When it goes wrong</h2><p>Add the line under rule 3 and try again.</p><div id="p4"></div></section>
+    <section class="sec"><h2>Words the AI knows</h2><p>Put these in any shot to change how it feels.</p><div id="p3"></div></section>
+    <section class="sec"><h2>Let AI be your film crew</h2><p>Diko AI Film Director is a free set of 6 skills for AI agents: writer, director, artist and prompt writers. It is written in Chinese, so ask your AI to answer you in English.</p><a class="b" href="https://github.com/zhaidike123456ai-ux/diko-ai-film-director" target="_blank" rel="noopener">Open it on GitHub</a></section>
+    <section class="sec"><h2>Ways to earn from it</h2><ul class="pl"><li>Music videos for artists. A 30-second fight scene is a strong start.</li><li>Short ads for brands, with their product inside the story.</li><li>Trailers for small game studios.</li><li>Your own anime series, one fight per episode.</li><li>Sell the character sheets and prompts you make.</li></ul><p>Use your own characters for paid work. Famous anime characters and their music belong to other people.</p></section>
+  </div>
+</main>
+<footer class="w"><p>AI video is never the same twice. Expect to run a clip a few times before you keep one.</p><p>I'm not part of Kling, CapCut or any tool named here. Their prices and limits can change.</p><p>Made by <a href="https://x.com/Tajudeen" target="_blank" rel="noopener">@Tajudeen</a></p></footer>
+<script src="data.js"></script><script src="duel.js"></script><script src="app.js"></script>
+</body>
+</html>
